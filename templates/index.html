@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>Online Retail Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main id="auth" class="auth-layout" hidden>
+    <section class="auth-brand">
+      <div class="brand"><span class="brand-mark">R</span><span>Online Retail<small>Store management</small></span></div>
+      <div class="auth-intro">
+        <p class="overline">ONLINE RETAIL STORE</p>
+        <h1>One place.<br>Every transaction.</h1>
+        <p>Connect buyers, sellers and administrators through a single retail database.</p>
+        <div class="auth-flow">
+          <div><span class="flow-dot">1</span><span><strong>List products</strong><small>Sellers manage catalog and stock.</small></span></div>
+          <div><span class="flow-dot">2</span><span><strong>Approve & order</strong><small>Administrators verify listings; buyers shop.</small></span></div>
+          <div><span class="flow-dot">3</span><span><strong>Pay & deliver</strong><small>Track transactions through fulfillment.</small></span></div>
+        </div>
+      </div>
+      <footer>Python Flask · SQLite</footer>
+    </section>
+    <section class="auth-pane">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">R</span> Online Retail</div>
+        <form id="login-form">
+          <h2>Welcome back</h2><p class="muted auth-sub">Sign in to your retail account.</p>
+          <div id="login-alert" class="alert" role="alert" hidden></div>
+          <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="username" maxlength="100" required></label>
+          <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="255" required></label>
+          <button class="primary full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="auth-switch">New to Online Retail? <button type="button" class="text-button" id="show-register">Create account</button></p>
+          <details class="demo"><summary>Demo accounts</summary><div class="demo-logins">
+            <button type="button" data-email="rina@mail.test" data-password="buyer123">Buyer <small>Rina</small></button>
+            <button type="button" data-email="siti@shop.test" data-password="seller123">Seller <small>Siti</small></button>
+            <button type="button" data-email="maya@shop.test" data-password="admin123">Admin <small>Maya</small></button>
+          </div><small>Click an account to fill in its demo credentials.</small></details>
+        </form>
+        <form id="register-form" hidden>
+          <button type="button" class="text-button back" id="show-login">← Back to sign in</button>
+          <h2>Create an account</h2><p class="muted auth-sub">Register as a buyer or seller.</p>
+          <div id="register-alert" class="alert" role="alert" hidden></div>
+          <label>Account type<select name="role" id="register-role"><option>Buyer</option><option>Seller</option></select></label>
+          <label>Full name<input name="full_name" autocomplete="name" maxlength="100" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="100" required></label>
+          <div class="field-pair">
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="255" placeholder="8+ characters" required></label>
+            <label>Phone (optional)<input name="phone_number" type="tel" autocomplete="tel" maxlength="20"></label>
+          </div>
+          <div id="buyer-fields"><label>Shipping address<textarea name="shipping_address" rows="2" required></textarea></label></div>
+          <div id="seller-fields" hidden><label>Store name<input name="store_name" maxlength="100"></label><label>Bank account number (demo)<input name="bank_account_number" maxlength="50" placeholder="Use fictional data"></label></div>
+          <button class="primary full" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="workspace" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><span>Online Retail<small>Store management</small></span></div>
+      <div class="sidebar-section">WORKSPACE</div>
+      <nav id="navigation" aria-label="Database tables"></nav>
+      <div class="sidebar-footer">
+        <div class="account"><span id="avatar" class="avatar"></span><div><strong id="account-name"></strong><small id="account-role"></small></div></div>
+        <button class="logout" id="logout">↪ &nbsp; Sign out</button>
+      </div>
+    </aside>
+    <section class="main">
+      <header class="topbar"><div class="topbar-path"><button id="menu-toggle" class="icon-button mobile-menu" aria-label="Toggle navigation">☰</button><span>Workspace</span><span class="crumb">/</span><strong id="breadcrumb">Products</strong></div><span class="role-tag" id="role-tag"></span></header>
+      <div class="content">
+        <div class="page-heading"><div><h1 id="page-title">Products</h1><p class="muted" id="page-description"></p></div><button id="add-record" class="primary" hidden>+ Add record</button></div>
+        <div id="page-alert" class="alert" role="status" hidden></div>
+        <section class="records">
+          <div class="toolbar"><form id="search-form" class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search records..." aria-label="Search records"><button type="submit" class="secondary small">Search</button></form><button id="clear-search" class="text-button">Clear</button><span class="record-count" id="count"></span></div>
+          <div id="table-area" class="table-scroll"><div class="empty">Loading records…</div></div>
+          <div class="table-footer"><span id="footer-count"></span><span>SQLite database</span></div>
+        </section>
+      </div>
+    </section>
+  </div>
+  <dialog id="record-dialog">
+    <div class="dialog-header"><div><h2 id="dialog-title">Add record</h2><p id="dialog-subtitle" class="muted"></p></div><button id="dialog-close" class="icon-button" aria-label="Close dialog">×</button></div>
+    <form id="record-form">
+      <div id="dialog-alert" class="alert" role="alert" hidden></div>
+      <div id="dialog-fields"></div>
+      <div class="dialog-footer"><button type="button" id="dialog-cancel" class="secondary">Cancel</button><button type="submit" id="dialog-submit" class="primary">Save changes</button></div>
+    </form>
+  </dialog>
+  <div id="loading" class="loading">Opening Online Retail…</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+venv/
+.flask-secret
+ecommerce.db
+ecommerce.db-*
+.env
